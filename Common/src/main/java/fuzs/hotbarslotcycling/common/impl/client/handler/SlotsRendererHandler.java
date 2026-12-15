@@ -5,12 +5,10 @@ import fuzs.hotbarslotcycling.common.api.v1.client.SlotCyclingProvider;
 import fuzs.hotbarslotcycling.common.impl.HotbarSlotCycling;
 import fuzs.hotbarslotcycling.common.impl.config.ClientConfig;
 import fuzs.puzzleslib.common.api.client.gui.v2.GuiGraphicsHelper;
-import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
-import net.minecraft.client.gui.Gui;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
@@ -29,7 +27,7 @@ public final class SlotsRendererHandler implements CyclingSlotsRenderer {
 
     private static CyclingSlotsRenderer instance = new SlotsRendererHandler();
 
-    public static void onAfterRenderGuiLayer(GuiGraphicsExtractor guiGraphics, DeltaTracker deltaTracker) {
+    public static void onAfterRenderGuiLayer(GuiGraphicsExtractor guiGraphics) {
 
         Minecraft minecraft = Minecraft.getInstance();
 
@@ -47,7 +45,7 @@ public final class SlotsRendererHandler implements CyclingSlotsRenderer {
                             .renderSlots(guiGraphics,
                                     guiGraphics.guiWidth(),
                                     guiGraphics.guiHeight(),
-                                    deltaTracker.getGameTimeDeltaPartialTick(false),
+                                    guiGraphics.deltaTracker().getGameTimeDeltaPartialTick(false),
                                     minecraft.font,
                                     player,
                                     backwardStack,
@@ -131,11 +129,11 @@ public final class SlotsRendererHandler implements CyclingSlotsRenderer {
         if (renderToRight) {
 
             // left slot cycling slot, use right offhand sprite as it lines up
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, HOTBAR_OFFHAND_RIGHT_SPRITE, posX, posY - 23, 29, 24);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, HOTBAR_OFFHAND_RIGHT_SPRITE, posX, posY - 23, 29, 24);
             if (renderForwardStack) {
 
                 // right slot cycling slot, use left offhand sprite for better resource pack support in case something is intentionally different?
-                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+                guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                         HOTBAR_OFFHAND_LEFT_SPRITE,
                         posX + 40 + 7,
                         posY - 23,
@@ -145,7 +143,7 @@ public final class SlotsRendererHandler implements CyclingSlotsRenderer {
 
             // center slot cycling slot
             GuiGraphicsHelper.blitTiledSprite(guiGraphics,
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     HOTBAR_SPRITE,
                     posX + 27,
                     posY - 22,
@@ -155,7 +153,7 @@ public final class SlotsRendererHandler implements CyclingSlotsRenderer {
                     22);
             // selected hotbar slot overlay
             GuiGraphicsHelper.blitTiledSprite(guiGraphics,
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     HOTBAR_SELECTION_SPRITE,
                     posX + 27 - 1,
                     posY - 22 - 1,
@@ -168,7 +166,7 @@ public final class SlotsRendererHandler implements CyclingSlotsRenderer {
             if (renderBackwardStack) {
 
                 // left slot cycling slot, use right offhand sprite as it lines up
-                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+                guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                         HOTBAR_OFFHAND_RIGHT_SPRITE,
                         posX - 29 - 40 - 7,
                         posY - 23,
@@ -177,7 +175,7 @@ public final class SlotsRendererHandler implements CyclingSlotsRenderer {
             }
 
             // right slot cycling slot, use left offhand sprite for better resource pack support in case something is intentionally different?
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                     HOTBAR_OFFHAND_LEFT_SPRITE,
                     posX - 29,
                     posY - 23,
@@ -185,7 +183,7 @@ public final class SlotsRendererHandler implements CyclingSlotsRenderer {
                     24);
             // center slot cycling slot
             GuiGraphicsHelper.blitTiledSprite(guiGraphics,
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     HOTBAR_SPRITE,
                     posX - 29 - 20,
                     posY - 22,
@@ -195,7 +193,7 @@ public final class SlotsRendererHandler implements CyclingSlotsRenderer {
                     22);
             // selected hotbar slot overlay
             GuiGraphicsHelper.blitTiledSprite(guiGraphics,
-                    RenderPipelines.GUI_TEXTURED,
+                    GuiPipeline.TEXTURED,
                     HOTBAR_SELECTION_SPRITE,
                     posX - 29 - 20 - 1,
                     posY - 22 - 1,
@@ -235,7 +233,7 @@ public final class SlotsRendererHandler implements CyclingSlotsRenderer {
     }
 
     /**
-     * @see Gui#extractSlot(GuiGraphicsExtractor, int, int, DeltaTracker, Player, ItemStack, int)
+     * @see net.minecraft.client.gui.Hud#extractSlot(GuiGraphicsExtractor, int, int, Player, ItemStack, int)
      */
     private void renderSlot(GuiGraphicsExtractor guiGraphics, Font font, int x, int y, Player player, ItemStack itemStack, float popTime) {
         if (!itemStack.isEmpty()) {

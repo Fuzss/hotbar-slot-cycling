@@ -6,8 +6,8 @@ import fuzs.hotbarslotcycling.common.impl.HotbarSlotCycling;
 import fuzs.hotbarslotcycling.common.impl.client.handler.CyclingInputHandler;
 import fuzs.hotbarslotcycling.common.impl.client.handler.SlotsRendererHandler;
 import fuzs.puzzleslib.common.api.client.core.v1.ClientModConstructor;
-import fuzs.puzzleslib.common.api.client.core.v1.context.GuiLayersContext;
 import fuzs.puzzleslib.common.api.client.core.v1.context.KeyMappingsContext;
+import fuzs.puzzleslib.common.api.client.core.v2.context.HudLayersContext;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientInputEvents;
 import fuzs.puzzleslib.common.api.client.event.v1.ClientTickEvents;
 import fuzs.puzzleslib.common.api.client.key.v1.KeyActivationContext;
@@ -42,8 +42,8 @@ public class HotbarSlotCyclingClient implements ClientModConstructor {
     }
 
     @Override
-    public void onRegisterGuiLayers(GuiLayersContext context) {
-        context.registerGuiLayer(GuiLayersContext.HOTBAR,
+    public void onRegisterHudLayers(HudLayersContext context) {
+        context.registerHudLayer(HudLayersContext.HOTBAR,
                 HotbarSlotCycling.id("cycling_slots"),
                 SlotsRendererHandler::onAfterRenderGuiLayer);
     }
